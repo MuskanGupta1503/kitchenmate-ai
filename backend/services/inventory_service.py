@@ -72,7 +72,7 @@ def get_all_ingredients(category=None, search=None):
         query += " AND name LIKE ?"
         params.append(f"%{search.strip()}%")
 
-    query += " ORDER BY name COLLATE NOCASE"
+    query += " ORDER BY LOWER(name)"
 
     with get_connection() as conn:
         rows = conn.execute(query, params).fetchall()
@@ -181,7 +181,7 @@ def get_low_stock_ingredients(thresholds=None):
 
     with get_connection() as conn:
         rows = conn.execute(
-            "SELECT * FROM ingredients ORDER BY name COLLATE NOCASE"
+            "SELECT * FROM ingredients ORDER BY LOWER(name)"
         ).fetchall()
 
     results = []

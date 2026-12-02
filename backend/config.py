@@ -9,7 +9,22 @@ load_dotenv(PROJECT_ROOT / ".env")
 
 DATABASE_PATH = Path("/content/data/kitchenmate.db")
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+def get_setting(name):
+    """Read configuration from environment or Streamlit Cloud Secrets."""
+    value = os.getenv(name)
+    if value:
+        return value
+
+    try:
+        import streamlit as st
+        return st.secrets.get(name)
+    except Exception:
+        return None
+
+
+DATABASE_URL = get_setting("DATABASE_URL")
+
+GROQ_API_KEY = get_setting("GROQ_API_KEY")
 
 APP_NAME = "KitchenMate AI"
 DEFAULT_SERVINGS = 2

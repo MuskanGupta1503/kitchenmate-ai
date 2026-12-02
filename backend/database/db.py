@@ -1,8 +1,14 @@
 
 import sqlite3
-from backend.config import DATABASE_PATH
+from backend.config import DATABASE_PATH, DATABASE_URL
 
 def get_connection():
+    # Use PostgreSQL only when DATABASE_URL is configured.
+    if DATABASE_URL:
+        from backend.database.postgres_compat import connect_postgres
+        return connect_postgres(DATABASE_URL)
+
+    # Existing Colab/SQLite behavior remains the default.
     DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     conn = sqlite3.connect(DATABASE_PATH)
@@ -13,6 +19,14 @@ def get_connection():
 
 
 def initialize_database():
+    if DATABASE_URL:
+        from backend.database.postgres_schema import initialize_postgres_schema
+
+        with get_connection() as conn:
+            initialize_postgres_schema(conn)
+
+        return True
+
     with get_connection() as conn:
 
         conn.executescript("""
