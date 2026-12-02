@@ -1,79 +1,35 @@
 # KitchenMate AI
 
-AI-powered kitchen assistant for managing ingredients, discovering vegetarian recipes, planning meals, and organizing cooking workflows.
+An AI-powered cooking assistant that helps users manage kitchen inventory, discover recipes, plan meals, and organize cooking workflows.
 
-Live Demo: https://kitchenmate-ai-9by5ifqelrfapxrjezghxt.streamlit.app/
+Built using **Python, Streamlit, LangGraph, LangChain, Groq, PostgreSQL, and SQLite**.
+[GitHub Repository](https://github.com/MuskanGupta1503/kitchenmate-ai) · [Live Application](https://kitchenmate-ai-9by5ifqelrfapxrjezghxt.streamlit.app/)
 
-GitHub: https://github.com/MuskanGupta1503/kitchenmate-ai
+## Key Features
 
-## Features
+- **Kitchen inventory:** Track ingredients and quantities, monitor low-stock items, and identify ingredients nearing expiry.
+- **AI recipe discovery:** Explore vegetarian recipes, search and filter options, and find recipes based on available ingredients.
+- **Weekly meal planner:** Plan meals across 21 weekly slots, apply variety constraints, and maintain a shopping checklist.
+- **Cooking mode:** Organize preparation into dependency-aware tasks, identify parallel work, calculate the critical path, and manage cooking timers.
+- **Nutrition dashboard:** View ingredient and recipe nutrition information and track daily and weekly nutrition goals.
+- **Kitchen AI assistant:** Uses LangGraph and Groq to answer kitchen-related questions and invoke application tools for inventory, recipes, expiry tracking, and low-stock queries.
+- **Persistent storage:** Supports local SQLite and production PostgreSQL storage.
 
-### Kitchen Inventory
-- Add, update, and delete ingredients.
-- Track quantities and units.
-- Identify low-stock ingredients.
-- Track ingredients approaching expiry.
+## System Architecture
 
-### AI Recipe Discovery
-- Browse and search vegetarian recipes.
-- Filter recipes.
-- Check recipe compatibility with available ingredients.
-- Discover recipes using existing kitchen inventory.
-
-### Weekly Meal Planner
-- Generate weekly plans covering 21 meal slots.
-- Encourage meal variety.
-- Avoid duplicate meals on the same day.
-- Save and retrieve meal plans.
-- Generate shopping lists.
-- Persist shopping checklist progress.
-
-### Cooking Mode
-- Break recipes into individual cooking tasks.
-- Define task dependencies.
-- Identify parallel tasks.
-- Calculate critical paths.
-- Track task completion.
-- Pause and resume cooking sessions.
-- Extend timers.
-- Persist cooking progress.
-
-### Nutrition Dashboard
-- View ingredient and recipe nutrition.
-- Track daily and weekly nutrition summaries.
-- Set nutrition goals.
-
-### Kitchen AI
-An AI assistant powered by LangGraph and Groq.
-
-Capabilities:
-- Answer questions about kitchen inventory.
-- Suggest recipes based on available ingredients.
-- Search recipes.
-- Identify low-stock ingredients.
-- Find ingredients approaching expiry.
-- Handle compound kitchen queries.
-
-The assistant uses application tools to retrieve actual kitchen data rather than relying exclusively on the language model's general knowledge.
-
-## Architecture
-
-The application follows a layered architecture:
-
-1. Streamlit provides the user interface.
-2. LangGraph coordinates AI workflows.
-3. Groq provides LLM inference using openai/gpt-oss-120b.
-4. Application tools retrieve inventory, recipe, expiry, and stock information.
-5. Backend services implement business logic.
-6. PostgreSQL provides production persistence, while SQLite supports local development.
-
-Application flow:
-
-User -> Streamlit UI -> Backend Services -> Database
-
-AI request flow:
-
-User -> Kitchen AI -> LangGraph -> Groq LLM -> Application Tools -> Backend Services -> Database
+```mermaid
+flowchart TD
+    A[User] --> B[Streamlit Application]
+    B --> C[Application Services]
+    C --> D[(Database)]
+    D --> E[SQLite - Local]
+    D --> F[Neon PostgreSQL - Production]
+    B --> G[Kitchen AI]
+    G --> H[LangGraph Workflow]
+    H --> I[Groq LLM]
+    H --> J[Application Tools]
+    J --> C
+```
 
 ## Technology Stack
 
@@ -81,128 +37,103 @@ User -> Kitchen AI -> LangGraph -> Groq LLM -> Application Tools -> Backend Serv
 |---|---|
 | Language | Python |
 | Frontend | Streamlit |
-| AI orchestration | LangGraph |
-| LLM integration | LangChain |
-| LLM provider | Groq |
-| Model | openai/gpt-oss-120b |
-| Production database | PostgreSQL |
-| Database hosting | Neon |
-| PostgreSQL driver | Psycopg 3 |
-| Local database | SQLite |
-| Data processing | Pandas |
+| LLM | Groq (`openai/gpt-oss-120b`) |
+| Agent Orchestration | LangGraph |
+| AI Framework | LangChain |
+| Production Database | Neon PostgreSQL |
+| Local Database | SQLite |
+| Database Driver | Psycopg 3 |
+| Data Processing | Pandas |
+| Testing | Pytest |
+| Deployment | Streamlit Community Cloud |
+| Version Control | Git, GitHub |
 
 ## Database Design
 
-The application uses 12 relational tables:
+- Uses a relational schema comprising **12 tables** for kitchen inventory, recipes, meal planning, cooking sessions, and related application data.
+- Supports SQLite for local development and Neon PostgreSQL for production.
+- Migrated **174 existing records** from SQLite to PostgreSQL while preserving record IDs and relationships.
+- Uses a shared database access layer to support both database configurations.
 
-- ingredients
-- recipes
-- ingredient_nutrition
-- recipe_nutrition
-- recipe_ingredients
-- recipe_meal_types
-- meal_plans
-- meal_plan_items
-- cooking_sessions
-- cooking_tasks
-- shopping_list_checks
-- user_preferences
-
-### Database Strategy
-
-- SQLite supports local development.
-- Neon PostgreSQL provides production persistence.
-- A PostgreSQL compatibility adapter supports existing database access patterns.
-- The initial migration transferred 174 records across 12 tables while preserving IDs and relationships.
-
-## Local Setup
+## Running Locally
 
 Clone the repository:
 
-    git clone https://github.com/MuskanGupta1503/kitchenmate-ai.git
-    cd kitchenmate-ai
-
-Create a virtual environment:
-
-    python -m venv .venv
-
-Activate it:
-
-    source .venv/bin/activate
+```bash
+git clone https://github.com/MuskanGupta1503/kitchenmate-ai.git
+cd kitchenmate-ai
+```
 
 Install dependencies:
 
-    pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
 
-Configure your Groq API key using an environment variable:
+Configure the required environment variables:
 
-    GROQ_API_KEY=your-groq-api-key
+```bash
+APP_ENV=development
+GROQ_API_KEY=your_groq_api_key
+# Optional: DATABASE_URL for PostgreSQL
+```
 
-For local development, SQLite is used when DATABASE_URL is not configured.
-
-To use PostgreSQL, configure DATABASE_URL with your PostgreSQL connection string.
+When PostgreSQL is not configured, the application uses its local SQLite database.
 
 Start the application:
 
-    streamlit run app.py
-
-Open http://localhost:8501 in your browser.
+```bash
+streamlit run app.py
+```
 
 ## Deployment
 
-The application uses:
+The application is deployed on Streamlit Community Cloud.
 
-- Streamlit Community Cloud for hosting.
-- Neon for managed PostgreSQL.
-- GitHub for source control and deployment.
-- Groq for LLM inference.
+Configure the following values in the application's deployment secrets:
 
-Configure these secrets in Streamlit Community Cloud under Manage app -> Settings -> Secrets:
+```toml
+APP_ENV = "production"
+DATABASE_URL = "your_neon_postgresql_connection_string"
+GROQ_API_KEY = "your_groq_api_key"
+```
 
-    APP_ENV = "production"
-    DATABASE_URL = "your-neon-postgresql-connection-string"
-    GROQ_API_KEY = "your-groq-api-key"
+The production configuration uses Neon PostgreSQL for persistent storage and Groq for AI-powered functionality.
 
-Never commit API keys or database credentials to GitHub.
+## Testing
 
-## Engineering Highlights
+Run the automated test suite:
 
-- Tool-based AI architecture for retrieving application data.
-- LangGraph-based AI orchestration.
-- Relational database design with 12 tables.
-- Persistent meal plans, shopping checklists, and cooking sessions.
-- Dependency-aware cooking task scheduling.
-- Parallel task identification and critical-path calculation.
-- SQLite and PostgreSQL compatibility.
-- Production configuration using Streamlit Secrets.
-- Database migration preserving IDs and relationships.
+```bash
+pytest -q
+```
 
-## Verification
+Project verification included targeted automated tests and manual regression checks covering:
 
-Manually verified:
+- Inventory and recipe workflows
+- Meal planning and shopping checklist
+- Cooking sessions, task dependencies, and timers
+- Kitchen AI tools and end-to-end queries
+- Database schema, migration, relationships, and transactions
+- Production PostgreSQL and Groq integration
 
-- Inventory read and write operations.
-- Recipe creation, retrieval, and deletion.
-- Meal-plan creation and shopping-list updates.
-- Cooking-session and task operations.
-- Kitchen AI tool invocation.
-- PostgreSQL schema creation.
-- Database migration and record verification.
-- Database relationships and transaction behavior.
-- Deployed application connectivity to PostgreSQL and Groq.
+## Current Limitations
+
+- User authentication and multi-user data isolation are not implemented.
+- Recipe and nutrition coverage can be expanded.
+- Personalized recommendations and ingredient substitutions are future improvements.
+- Automated CI/CD, production monitoring, and backup workflows remain future work.
 
 ## Future Improvements
 
-- User authentication and user-specific kitchen data.
-- Expanded recipe and nutrition coverage.
-- Ingredient substitution recommendations.
-- Personalized meal recommendations.
-- Automated integration testing and CI/CD.
-- Database backup and monitoring.
-- Advanced cooking-time optimization.
+- Add authentication and per-user data isolation.
+- Expand recipe coverage and personalized meal recommendations.
+- Improve ingredient substitution and nutrition planning.
+- Add CI/CD pipelines and broader automated regression coverage.
+- Introduce database backup and production monitoring workflows.
 
 ## Author
 
-Muskan Gupta
+**Muskan Gupta**
 
-GitHub: https://github.com/MuskanGupta1503
+[GitHub](https://github.com/MuskanGupta1503)
