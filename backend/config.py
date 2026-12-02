@@ -17,8 +17,33 @@ def get_setting(name):
 
     try:
         import streamlit as st
-        return st.secrets.get(name)
-    except Exception:
+        secrets = st.secrets
+        value = secrets.get(name)
+
+        if value:
+            return value
+
+        app_env = os.getenv(
+            "APP_ENV",
+            secrets.get("APP_ENV", "development")
+        ).lower()
+
+        if app_env == "production":
+            raise RuntimeError(
+                f"Required configuration '{name}' is missing. "
+                "Check Streamlit Cloud Settings > Secrets."
+            )
+
+        return None
+
+    except RuntimeError:
+        raise
+    except Exception as exc:
+        if os.getenv("APP_ENV", "development").lower() == "production":
+            raise RuntimeError(
+                f"Unable to read required configuration '{name}'. "
+                "Check Streamlit Cloud Settings > Secrets."
+            ) from exc
         return None
 
 
