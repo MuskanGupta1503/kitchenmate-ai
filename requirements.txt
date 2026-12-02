@@ -1,0 +1,10 @@
+streamlit
+fastapi
+uvicorn
+langgraph
+langchain
+langchain-groq
+pydantic
+python-dotenv
+pandas
+pytest
