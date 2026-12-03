@@ -5,6 +5,36 @@ An AI-powered cooking assistant that helps users manage kitchen inventory, disco
 Built using **Python, Streamlit, LangGraph, LangChain, Groq, PostgreSQL, and SQLite**.
 [GitHub Repository](https://github.com/MuskanGupta1503/kitchenmate-ai) · [Live Application](https://kitchenmate-ai-9by5ifqelrfapxrjezghxt.streamlit.app/)
 
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/Dashboard.png)
+![Dashboard 1](screenshots/Dashboard1.png)
+![Dashboard 2](screenshots/dashboard2.png)
+
+### My Kitchen
+![My Kitchen](screenshots/Mykitchen.png)
+![My Kitchen 2](screenshots/MyKitchen2.png)
+
+### Discover Recipes
+![Discover Recipes](screenshots/Discoverrecepie.png)
+
+### Meal Planner
+![Meal Planner](screenshots/MealPlanner.png)
+
+### Cooking Mode
+![Cooking Mode](screenshots/CookingMode.png)
+
+### Nutrition
+![Nutrition](screenshots/Nutrition.png)
+![Nutrition 2](screenshots/Nutrition2.png)
+
+### Kitchen AI
+![Kitchen AI](screenshots/KitchenAI.png)
+![Kitchen AI 1](screenshots/KitchenAI1.png)
+![Kitchen AI 2](screenshots/KitchenAI2.png)
+
+
 ## Key Features
 
 - **Kitchen inventory:** Track ingredients and quantities, monitor low-stock items, and identify ingredients nearing expiry.
